@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart' as geo;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:location/location.dart';
+import 'package:geolocator/geolocator.dart';
 
 class PickerScreen extends StatefulWidget {
   const PickerScreen({super.key});
@@ -46,7 +46,9 @@ class _PickerScreenState extends State<PickerScreen> {
               /// todo-04-07: do reverse geocoding in onMapCreated callback
               onMapCreated: (controller) async {
                 final info = await geo.placemarkFromCoordinates(
-                    dicodingOffice.latitude, dicodingOffice.longitude);
+                  dicodingOffice.latitude,
+                  dicodingOffice.longitude,
+                );
 
                 final place = info[0];
                 final street = place.street!;
@@ -86,9 +88,7 @@ class _PickerScreenState extends State<PickerScreen> {
                 bottom: 16,
                 right: 16,
                 left: 16,
-                child: PlacemarkWidget(
-                  placemark: placemark!,
-                ),
+                child: PlacemarkWidget(placemark: placemark!),
               ),
           ],
         ),
@@ -98,8 +98,10 @@ class _PickerScreenState extends State<PickerScreen> {
 
   /// todo-04-06: do reverse geocoding in onLongPressGoogleMap function
   void onLongPressGoogleMap(LatLng latLng) async {
-    final info =
-        await geo.placemarkFromCoordinates(latLng.latitude, latLng.longitude);
+    final info = await geo.placemarkFromCoordinates(
+      latLng.latitude,
+      latLng.longitude,
+    );
 
     final place = info[0];
     final street = place.street!;
@@ -114,22 +116,18 @@ class _PickerScreenState extends State<PickerScreen> {
     defineMarker(latLng, street, address);
 
     /// todo-03-03: animate a map view based on a new latLng
-    mapController.animateCamera(
-      CameraUpdate.newLatLng(latLng),
-    );
+    mapController.animateCamera(CameraUpdate.newLatLng(latLng));
   }
 
   void onMyLocationButtonPress() async {
     /// todo-02-06: define a location variable
-    final Location location = Location();
-    late bool serviceEnabled;
-    late PermissionStatus permissionGranted;
-    late LocationData locationData;
+    bool serviceEnabled;
+    LocationPermission permission;
 
     /// todo-02-07: check the location service
-    serviceEnabled = await location.serviceEnabled();
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      serviceEnabled = await location.requestService();
+      serviceEnabled = await Geolocator.requestService();
       if (!serviceEnabled) {
         print("Location services is not available");
         return;
@@ -151,8 +149,10 @@ class _PickerScreenState extends State<PickerScreen> {
     final latLng = LatLng(locationData.latitude!, locationData.longitude!);
 
     /// todo-04-03: run the reverse geocoding
-    final info =
-        await geo.placemarkFromCoordinates(latLng.latitude, latLng.longitude);
+    final info = await geo.placemarkFromCoordinates(
+      latLng.latitude,
+      latLng.longitude,
+    );
 
     /// todo-04-04: define a name and address of location
     final place = info[0];
@@ -169,9 +169,7 @@ class _PickerScreenState extends State<PickerScreen> {
     defineMarker(latLng, street, address);
 
     /// todo-02-11: animate a map view based on a new latLng
-    mapController.animateCamera(
-      CameraUpdate.newLatLng(latLng),
-    );
+    mapController.animateCamera(CameraUpdate.newLatLng(latLng));
   }
 
   /// todo--02: define a marker based on a new latLng
@@ -179,10 +177,7 @@ class _PickerScreenState extends State<PickerScreen> {
     final marker = Marker(
       markerId: const MarkerId("source"),
       position: latLng,
-      infoWindow: InfoWindow(
-        title: street,
-        snippet: address,
-      ),
+      infoWindow: InfoWindow(title: street, snippet: address),
     );
 
     /// todo--03: clear and add a new marker
@@ -195,10 +190,7 @@ class _PickerScreenState extends State<PickerScreen> {
 
 /// todo-05-01: create a location's place widget
 class PlacemarkWidget extends StatelessWidget {
-  const PlacemarkWidget({
-    super.key,
-    required this.placemark,
-  });
+  const PlacemarkWidget({super.key, required this.placemark});
 
   /// todo-05-02: create a variable
   final geo.Placemark placemark;
@@ -217,7 +209,7 @@ class PlacemarkWidget extends StatelessWidget {
             blurRadius: 20,
             offset: Offset.zero,
             color: Colors.grey.withOpacity(0.5),
-          )
+          ),
         ],
       ),
       child: Row(

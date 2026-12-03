@@ -6,17 +6,17 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.15.0 <3.0.0"
+  sdk: ^3.9.2
 
 dependencies:
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  intl: 
+  intl:
 
   cupertino_icons: ^1.0.2
-  app_settings: 
+  app_settings:
   provider:
 
 dev_dependencies:

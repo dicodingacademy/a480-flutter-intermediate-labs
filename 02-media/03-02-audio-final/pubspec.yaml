@@ -6,7 +6,7 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.18.0 <3.0.0"
+  sdk: ^3.9.2
 
 dependencies:
   flutter:
@@ -31,4 +31,3 @@ flutter:
   # /// todo-01-setup-03: add asset and inject the folder in pubspec.yaml
   assets:
     - assets/
-

@@ -6,7 +6,7 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.18.4 <3.0.0"
+  sdk: ^3.9.2
 
 dependencies:
   flutter:
@@ -14,22 +14,22 @@ dependencies:
 
   cupertino_icons: ^1.0.2
 
-  google_maps_flutter: ^2.2.1
-  google_maps_flutter_web: ^0.4.0+3
+  google_maps_flutter: ^2.15.0
 
   # /// todo-02-01: add dependency
-  location: ^4.4.0
-  
-  # /// todo-04-01: add dependency
-  geocoding: ^2.0.5
+  # location: ^8.0.1
+  geolocator: ^14.0.2
 
-  http: ^0.13.5
+  # /// todo-04-01: add dependency
+  geocoding: ^4.0.0
+
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  flutter_lints: ^2.0.0
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true

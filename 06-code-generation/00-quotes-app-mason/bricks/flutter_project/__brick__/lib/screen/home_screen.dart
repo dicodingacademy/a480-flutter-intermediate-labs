@@ -13,7 +13,7 @@ class HomeScreen extends StatelessWidget {
       body: Center(
         child: Text(
           "This is {{appName.titleCase()}}",
-          style: Theme.of(context).textTheme.headline4,
+          style: Theme.of(context).textTheme.headlineMedium,
         ),
       ),
     );
@@ -38,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Center(
         child: Text(
           "This is my {{appName.titleCase()}}",
-          style: Theme.of(context).textTheme.headline4,
+          style: Theme.of(context).textTheme.headlineMedium,
         ),
       ),
     );
