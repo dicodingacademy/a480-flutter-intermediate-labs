@@ -1,7 +1,6 @@
-// dart format width=80
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'asset_response.dart';
@@ -10,6 +9,7 @@ part of 'asset_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -29,16 +29,21 @@ $AssetResponseCopyWith<AssetResponse> get copyWith => _$AssetResponseCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssetResponse&&const DeepCollectionEquality().equals(other.list, list));
+  final _this = this as AssetResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssetResponse&&const DeepCollectionEquality().equals(other.list, _this.list));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(list));
+int get hashCode {
+  final _this = this as AssetResponse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.list));
+}
 
 @override
 String toString() {
-  return 'AssetResponse(list: $list)';
+  final _this = this as AssetResponse;
+  return 'AssetResponse(list: ${_this.list})';
 }
 
 
@@ -67,7 +72,7 @@ class _$AssetResponseCopyWithImpl<$Res>
 /// Create a copy of AssetResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? list = null,}) {
-  return _then(_self.copyWith(
+  return _then(AssetResponse(
 list: null == list ? _self.list : list // ignore: cast_nullable_to_non_nullable
 as List<Quote>,
   ));
@@ -76,11 +81,141 @@ as List<Quote>,
 }
 
 
+/// Adds pattern-matching-related methods to [AssetResponse].
+extension AssetResponsePatterns on AssetResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AssetResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AssetResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AssetResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _AssetResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AssetResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AssetResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: "list_quotes")  List<Quote> list)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AssetResponse() when $default != null:
+return $default(_that.list);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: "list_quotes")  List<Quote> list)  $default,) {final _that = this;
+switch (_that) {
+case _AssetResponse():
+return $default(_that.list);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: "list_quotes")  List<Quote> list)?  $default,) {final _that = this;
+switch (_that) {
+case _AssetResponse() when $default != null:
+return $default(_that.list);case _:
+  return null;
+
+}
+}
+
+}
+
 /// @nodoc
 @JsonSerializable()
 
 class _AssetResponse implements AssetResponse {
-  const _AssetResponse({@JsonKey(name: "list_quotes") required final  List<Quote> list}): _list = list;
+  const _AssetResponse({@JsonKey(name: "list_quotes") required  List<Quote> list}): _list = list;
   factory _AssetResponse.fromJson(Map<String, dynamic> json) => _$AssetResponseFromJson(json);
 
  final  List<Quote> _list;
@@ -104,16 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssetResponse&&const DeepCollectionEquality().equals(other._list, _list));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssetResponse&&const DeepCollectionEquality().equals(other.list, _list));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_list));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_list));
+}
 
 @override
 String toString() {
-  return 'AssetResponse(list: $list)';
+    return 'AssetResponse(list: $list)';
 }
 
 
