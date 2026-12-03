@@ -45,7 +45,7 @@ class _PickerScreenState extends State<PickerScreen> {
               /// todo-01-03: setup controller and marker
               /// todo-04-07: do reverse geocoding in onMapCreated callback
               onMapCreated: (controller) async {
-                final info = await geo.placemarkFromCoordinates(
+                final info = await geo.Geocoding().placemarkFromCoordinates(
                   dicodingOffice.latitude,
                   dicodingOffice.longitude,
                 );
@@ -98,7 +98,7 @@ class _PickerScreenState extends State<PickerScreen> {
 
   /// todo-04-06: do reverse geocoding in onLongPressGoogleMap function
   void onLongPressGoogleMap(LatLng latLng) async {
-    final info = await geo.placemarkFromCoordinates(
+    final info = await geo.Geocoding().placemarkFromCoordinates(
       latLng.latitude,
       latLng.longitude,
     );
@@ -127,29 +127,27 @@ class _PickerScreenState extends State<PickerScreen> {
     /// todo-02-07: check the location service
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      serviceEnabled = await Geolocator.requestService();
-      if (!serviceEnabled) {
-        print("Location services is not available");
-        return;
-      }
+      print("Location services is not available");
+      return;
     }
 
     /// todo-02-08: check the location permission
-    permissionGranted = await location.hasPermission();
-    if (permissionGranted == PermissionStatus.denied) {
-      permissionGranted = await location.requestPermission();
-      if (permissionGranted != PermissionStatus.granted) {
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
         print("Location permission is denied");
         return;
       }
     }
 
     /// todo-02-09: get the current device location
-    locationData = await location.getLocation();
-    final latLng = LatLng(locationData.latitude!, locationData.longitude!);
+    final position = await Geolocator.getCurrentPosition();
+    final latLng = LatLng(position.latitude, position.longitude);
 
     /// todo-04-03: run the reverse geocoding
-    final info = await geo.placemarkFromCoordinates(
+    final info = await geo.Geocoding().placemarkFromCoordinates(
       latLng.latitude,
       latLng.longitude,
     );

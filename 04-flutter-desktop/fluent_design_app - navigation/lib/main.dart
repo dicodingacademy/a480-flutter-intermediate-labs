@@ -95,9 +95,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return NavigationView(
-      appBar: const NavigationAppBar(
+      titleBar: const TitleBar(
         title: Text("Fluent Design App"),
-        automaticallyImplyLeading: false,
+        isBackButtonVisible: false,
       ),
       pane: NavigationPane(
         items: [

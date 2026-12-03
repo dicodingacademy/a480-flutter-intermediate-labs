@@ -37,6 +37,7 @@ dependencies:
   cupertino_icons: ^2.0.0
   # /// todo-01-01: add dependency
   yaru: ^12.0.0
+  material_ui: ^1.12.0
 
 dev_dependencies:
   flutter_test:

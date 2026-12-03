@@ -36,7 +36,7 @@ class _PickerScreenState extends State<PickerScreen> {
               myLocationButtonEnabled: false,
               myLocationEnabled: true,
               onMapCreated: (controller) async {
-                final info = await geo.placemarkFromCoordinates(
+                final info = await geo.Geocoding().placemarkFromCoordinates(
                     dicodingOffice.latitude, dicodingOffice.longitude);
 
                 final place = info[0];
@@ -83,7 +83,7 @@ class _PickerScreenState extends State<PickerScreen> {
 
   void onLongPressGoogleMap(LatLng latLng) async {
     final info =
-        await geo.placemarkFromCoordinates(latLng.latitude, latLng.longitude);
+        await geo.Geocoding().placemarkFromCoordinates(latLng.latitude, latLng.longitude);
 
     final place = info[0];
     final street = place.street!;
@@ -129,7 +129,7 @@ class _PickerScreenState extends State<PickerScreen> {
     final latLng = LatLng(locationData.latitude!, locationData.longitude!);
 
     final info =
-        await geo.placemarkFromCoordinates(latLng.latitude, latLng.longitude);
+        await geo.Geocoding().placemarkFromCoordinates(latLng.latitude, latLng.longitude);
 
     final place = info[0];
     final street = place.street!;
