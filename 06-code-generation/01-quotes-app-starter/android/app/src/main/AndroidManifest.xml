@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.dicoding.quote_list_app">
+>
    <application
         android:label="quote_list_app"
         android:name="${applicationName}"

@@ -6,13 +6,13 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.9.2
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
     sdk: flutter
 
-  cupertino_icons: ^1.0.2
+  cupertino_icons: ^2.0.0
 
   google_maps_flutter: ^2.15.0
 
@@ -21,7 +21,7 @@ dependencies:
   geolocator: ^14.0.2
 
   # /// todo-04-01: add dependency
-  geocoding: ^4.0.0
+  geocoding: ^5.0.1
 
   http: ^1.6.0
 

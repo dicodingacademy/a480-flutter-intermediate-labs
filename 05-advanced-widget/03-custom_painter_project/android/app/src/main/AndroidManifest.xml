@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.dicoding.custom_painter_project">
+>
    <application
         android:label="custom_painter_project"
         android:name="${applicationName}"
