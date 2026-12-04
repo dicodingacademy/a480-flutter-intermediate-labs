@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+ import 'package:flutter/material.dart';
 import '../model/quote.dart';
 
 import '../model/loading_state.dart';

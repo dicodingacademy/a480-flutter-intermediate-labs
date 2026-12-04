@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.belajarubic.localizationsApp.localizations_app">
+>
    <application
         android:label="localizations_app"
         android:name="${applicationName}"

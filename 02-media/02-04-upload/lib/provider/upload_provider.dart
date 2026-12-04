@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image/image.dart' as img;
 import 'package:take_image/data/api/api_service.dart';
@@ -44,7 +45,7 @@ class UploadProvider extends ChangeNotifier {
     int imageLength = bytes.length;
     if (imageLength < 1000000) return bytes;
 
-    final img.Image image = img.decodeImage(bytes)!;
+    final img.Image image = img.decodeImage(Uint8List.fromList(bytes))!;
     int compressQuality = 100;
     int length = imageLength;
     List<int> newByte = [];
@@ -68,7 +69,7 @@ class UploadProvider extends ChangeNotifier {
     int imageLength = bytes.length;
     if (imageLength < 1000000) return bytes;
 
-    final img.Image image = img.decodeImage(bytes)!;
+    final img.Image image = img.decodeImage(Uint8List.fromList(bytes))!;
     bool isWidthMoreTaller = image.width > image.height;
     int imageTall = isWidthMoreTaller ? image.width : image.height;
     double compressTall = 1;

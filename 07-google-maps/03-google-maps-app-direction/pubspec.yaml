@@ -6,28 +6,28 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.18.4 <3.0.0"
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
     sdk: flutter
 
-  cupertino_icons: ^1.0.2
+  cupertino_icons: ^2.0.0
 
   google_maps_flutter: ^2.2.1
-  google_maps_flutter_web: ^0.4.0+3
+  google_maps_flutter_web: ^0.6.2
 
-  location: ^4.4.0
-  
-  geocoding: ^2.0.5
+  location: ^10.2.0
 
-  http: ^0.13.5
+  geocoding: ^5.0.1
+
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  flutter_lints: ^2.0.0
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true

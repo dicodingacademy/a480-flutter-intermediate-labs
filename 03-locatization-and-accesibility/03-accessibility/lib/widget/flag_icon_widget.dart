@@ -16,13 +16,14 @@ class FlagIconWidget extends StatelessWidget {
           icon: const Icon(Icons.flag),
           items: AppLocalizations.supportedLocales.map((Locale locale) {
             final flag = Localization.getFlag(locale.languageCode);
-            final accFlag = getLanguageAccessibility(context, locale.languageCode);
+            final accFlag =
+                getLanguageAccessibility(context, locale.languageCode);
             return DropdownMenuItem(
               value: locale,
               child: Center(
                 child: Text(
                   flag,
-                  style: Theme.of(context).textTheme.headline4,
+                  style: Theme.of(context).textTheme.headlineMedium,
                   semanticsLabel: accFlag,
                 ),
               ),

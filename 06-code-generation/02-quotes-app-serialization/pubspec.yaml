@@ -6,13 +6,13 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.18.2 <3.0.0"
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
     sdk: flutter
 
-  cupertino_icons: ^1.0.2
+  cupertino_icons: ^2.0.0
   provider: ^6.0.4
   # todo-01-02: add dependency
   json_annotation: ^4.7.0
@@ -21,7 +21,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  flutter_lints: ^2.0.0
+  flutter_lints: ^6.0.0
   # todo-01-01: add dev dependency
   build_runner: ^2.3.2
   json_serializable: ^6.5.4

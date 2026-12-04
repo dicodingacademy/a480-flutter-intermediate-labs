@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.dicoding.subscriptions">
+>
    <application
         android:label="Dicoding Subscriptions"
         android:name="${applicationName}"

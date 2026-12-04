@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.dicoding.load_url_image">
+>
    <application
         android:label="load_url_image"
         android:name="${applicationName}"

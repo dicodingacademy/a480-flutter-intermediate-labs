@@ -1,4 +1,4 @@
-name: {{appName.snakeCase()}}
+name: { { appName.snakeCase() } }
 description: This is {{appName.titleCase()}}
 
 publish_to: "none"
@@ -6,7 +6,7 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.18.2 <3.0.0"
+  sdk: ^3.9.2
 
 dependencies:
   flutter:

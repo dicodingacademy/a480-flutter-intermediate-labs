@@ -8,10 +8,9 @@ part of 'asset_response.dart';
 
 _AssetResponse _$AssetResponseFromJson(Map<String, dynamic> json) =>
     _AssetResponse(
-      list:
-          (json['list_quotes'] as List<dynamic>)
-              .map((e) => Quote.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      list: (json['list_quotes'] as List<dynamic>)
+          .map((e) => Quote.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$AssetResponseToJson(_AssetResponse instance) =>

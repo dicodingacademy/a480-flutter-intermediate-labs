@@ -25,7 +25,7 @@ class HomePage extends StatelessWidget {
           ),
           IconButton(
             onPressed: () {
-              AppSettings.openDeviceSettings();
+              AppSettings.openAppSettings(type: AppSettingsType.device);
             },
             icon: const Icon(Icons.settings),
           ),
